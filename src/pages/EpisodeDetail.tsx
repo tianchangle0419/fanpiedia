@@ -22,8 +22,8 @@ export default function EpisodeDetail() {
     .filter((m) => m.role === 'mentioned')
     .sort((a, b) => (getMovie(a.movieId)?.year ?? 9999) - (getMovie(b.movieId)?.year ?? 9999))
 
-  const hostEntry = ep.guests.find((g) => g.guestId === '波米')
-  const otherGuests = ep.guests.filter((g) => g.guestId !== '波米')
+  const hostId = ep.host ?? (ep.guests.some((g) => g.guestId === '波米') ? '波米' : null)
+  const otherGuests = ep.guests.filter((g) => g.guestId !== hostId)
   const isMa = seriesGroup(ep.series) === 'ma'
   const isEr = seriesGroup(ep.series) === 'er'
 
@@ -49,7 +49,7 @@ export default function EpisodeDetail() {
         <div className="flex gap-2">
           <dt className="text-ink-60">主播</dt>
           <dd className="flex flex-wrap gap-x-4 gap-y-1">
-            {hostEntry && <GuestLink id="波米" name="波米" />}
+            {hostId && <GuestLink id={hostId} name={hostId} />}
             {(isMa || isEr) &&
               otherGuests.map((g) => {
                 const guest = getGuest(g.guestId)

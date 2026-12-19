@@ -12,6 +12,7 @@ export interface Episode {
   title: string
   date: string         // YYYY-MM-DD
   duration: string     // HH:MM:SS
+  host?: string        // 主播（控场）；缺省为波米
   movies: EpisodeMovie[]
   guests: EpisodeGuest[]
 }
