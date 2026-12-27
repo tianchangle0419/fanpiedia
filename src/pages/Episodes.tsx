@@ -4,7 +4,7 @@ import { EpNo, SectionHead } from '@/components/bits'
 import { byDateDesc, epLabel, episodes, getGuest, getMovie, seriesGroup, seriesLabel } from '@/data/archive'
 
 type SortKey = 'desc' | 'asc'
-type SeriesFilter = 'all' | 'main' | 'ma' | 'er' | 'other'
+type SeriesFilter = 'all' | 'main' | 'ma' | 'er' | 'other' | 'bye'
 
 export default function Episodes() {
   const [sort, setSort] = useState<SortKey>('desc')
@@ -49,6 +49,7 @@ export default function Episodes() {
               ['ma', '马后炮'],
               ['er', '耳旁风'],
               ['other', '其他内容'],
+          ['bye', '不说再见'],
             ] as const
           ).map(([k, label]) => (
             <button

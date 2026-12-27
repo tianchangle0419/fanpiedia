@@ -33,8 +33,12 @@ export default function EpisodeDetail() {
         <Link to="/episodes" className="nav-link hover:text-signal">节目目录</Link>
         <span aria-hidden> / </span>
         <span>{seriesLabel(ep.series)}</span>
-        <span aria-hidden> / </span>
-        <span>{epLabel(ep)}</span>
+        {epLabel(ep) !== seriesLabel(ep.series) && (
+          <>
+            <span aria-hidden> / </span>
+            <span>{epLabel(ep)}</span>
+          </>
+        )}
       </nav>
 
       <h1 className="mt-5 max-w-3xl font-display text-3xl leading-snug md:text-5xl md:leading-[1.2]">

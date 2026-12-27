@@ -2,7 +2,7 @@
 
 export type MentionRole = 'main' | 'mentioned'
 /** 节目系列：main=长节目 / sp=长节目特别期 / ma*=马后炮 / er*=耳旁风（er 正期 / er-sp / er-zt 新片杂谈 / er-x） */
-export type Series = 'main' | 'sp' | 'ma' | 'ma-sp' | 'ma-x' | 'er' | 'er-sp' | 'er-zt' | 'er-x'
+export type Series = 'main' | 'sp' | 'ma' | 'ma-sp' | 'ma-x' | 'er' | 'er-sp' | 'er-zt' | 'er-x' | 'bye'
 
 export interface Episode {
   id: string

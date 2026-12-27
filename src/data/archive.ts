@@ -28,6 +28,7 @@ export function epLabel(e: Episode): string {
   if (e.series === 'er-sp') return `ER·SP.${String(e.sp ?? 0).padStart(2, '0')}`
   if (e.series === 'er-zt') return `杂谈.${String(e.no ?? 0).padStart(2, '0')}`
   if (e.series === 'er-x') return 'ER·番外'
+  if (e.series === 'bye') return '不说再见'
   if (e.no != null) return `No.${e.no}`
   if (e.sp != null) return `SP.${String(e.sp).padStart(3, '0')}`
   return '特别期'
@@ -36,6 +37,8 @@ export function epLabel(e: Episode): string {
 /** 系列中文名 */
 export function seriesLabel(s: Episode['series']): string {
   switch (s) {
+    case 'bye':
+      return '不说再见'
     case 'ma':
       return '马后炮'
     case 'er':
@@ -53,7 +56,8 @@ export function seriesLabel(s: Episode['series']): string {
 }
 
 /** 系列分组（筛选器用）：main / ma / er / other */
-export function seriesGroup(s: Episode['series']): 'main' | 'ma' | 'er' | 'other' {
+export function seriesGroup(s: Episode['series']): 'main' | 'ma' | 'er' | 'other' | 'bye' {
+  if (s === 'bye') return 'bye'
   if (s === 'main') return 'main'
   if (s === 'er') return 'er'
   if (s === 'ma') return 'ma'
